@@ -142,6 +142,12 @@
               ${person.parentLabel ? `<p class="km-couple__parent-label km-font-label">${escapeHtml(person.parentLabel)}</p>` : ""}
               ${person.parents ? `<p class="km-couple__parents km-font-serif">${parentsFormatted}</p>` : ""}
             </div>
+            <button type="button" class="km-scroll-btn km-scroll-btn--parchment km-scroll-btn--inline" aria-label="${idx === 0 ? "Scroll to next person" : "Scroll to countdown section"}">
+              <svg class="km-scroll-btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14" />
+                <path d="m6.5 13.5 5.5 5.5 5.5-5.5" />
+              </svg>
+            </button>
           </div>
         `;
       })
@@ -246,8 +252,9 @@
   // ---------------------------------------------------------------------------
   // 3. LENIS SMOOTH SCROLL
   // ---------------------------------------------------------------------------
+  let lenis = null;
   if (window.Lenis && !reducedMotion) {
-    const lenis = new Lenis({
+    lenis = new Lenis({
       duration: 1.18,
       easing: (t) => 1 - Math.pow(1 - t, 3),
       touchMultiplier: 1.24,
@@ -259,6 +266,33 @@
     });
     gsap.ticker.lagSmoothing(0);
   }
+
+  function scrollToElement(target, offset) {
+    if (!target) return;
+    if (lenis) {
+      lenis.scrollTo(target, { duration: 1.15, offset: offset || 0 });
+    } else {
+      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  document.querySelectorAll(".km-scroll-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const coupleUnit = btn.closest(".km-couple__unit");
+      const nextUnit = coupleUnit ? coupleUnit.nextElementSibling : null;
+      if (nextUnit) {
+        scrollToElement(nextUnit.querySelector(".km-couple__card") || nextUnit, -28);
+        return;
+      }
+
+      const currentSection = btn.closest("section");
+      let nextSection = currentSection ? currentSection.nextElementSibling : null;
+      while (nextSection && window.getComputedStyle(nextSection).display === "none") {
+        nextSection = nextSection.nextElementSibling;
+      }
+      scrollToElement(nextSection, 0);
+    });
+  });
 
   // ---------------------------------------------------------------------------
   // 4. HERO VIDEO CANVAS & GSAP ANIMATIONS

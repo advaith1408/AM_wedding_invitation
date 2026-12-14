@@ -22,7 +22,7 @@
     rel="stylesheet" />
 
   <!-- Original Kalyana Mandapam Stylesheet -->
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 
   <style>
     :root {
@@ -221,6 +221,13 @@
           <span class="km-font-label" id="hero-venue"></span>
         </p>
       </div>
+      <button type="button" class="km-scroll-btn km-hero__scroll" id="km-hero-scroll" aria-label="Scroll to next section">
+        <svg class="km-scroll-btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14" />
+          <path d="m6.5 13.5 5.5 5.5 5.5-5.5" />
+        </svg>
+      </button>
     </section>
 
     <!-- 2. THE COUPLE SECTION -->
@@ -304,6 +311,13 @@
         <div id="events-footprints-root"></div>
         <div id="events-stops-root"></div>
       </div>
+      <button type="button" class="km-scroll-btn km-scroll-btn--parchment" aria-label="Scroll to photo gallery section">
+        <svg class="km-scroll-btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14" />
+          <path d="m6.5 13.5 5.5 5.5 5.5-5.5" />
+        </svg>
+      </button>
     </section>
 
     <!-- 5. PHOTO GALLERY SECTION -->
@@ -328,6 +342,13 @@
       <div class="km-gallery__stage">
         <div class="km-gallery__grid" id="gallery-grid"></div>
       </div>
+      <button type="button" class="km-scroll-btn km-scroll-btn--parchment" aria-label="Scroll to footer section">
+        <svg class="km-scroll-btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14" />
+          <path d="m6.5 13.5 5.5 5.5 5.5-5.5" />
+        </svg>
+      </button>
     </section>
 
     <!-- 7. FOOTER SECTION -->
@@ -413,8 +434,8 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 
   <!-- User Editable Configuration & Main Application Logic -->
-  <script src="config.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="config.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 
 </html>

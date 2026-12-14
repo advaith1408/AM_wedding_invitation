@@ -431,12 +431,130 @@
     font-size: .95em
 }
 
+.km-scroll-btn {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(1.25rem, 3.6svh, 2.25rem);
+    transform: translate(-50%, 0);
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .78);
+    background: rgba(43, 22, 8, .14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, .14), 0 4px 16px rgba(43, 22, 8, .22);
+    color: rgba(255, 255, 255, .95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color .22s ease, background-color .22s ease, box-shadow .22s ease;
+    animation: km-scroll-float 2.4s ease-in-out infinite;
+    will-change: transform
+}
+
+.km-scroll-btn__arrow {
+    width: 18px;
+    height: 18px;
+    display: block;
+    filter: drop-shadow(0 1px 2px rgba(43, 22, 8, .45))
+}
+
+.km-scroll-btn:hover {
+    border-color: rgba(255, 255, 255, .96);
+    background: rgba(43, 22, 8, .22);
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, .2), 0 6px 20px rgba(43, 22, 8, .28)
+}
+
+.km-scroll-btn:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, .9);
+    outline-offset: 4px
+}
+
+.km-scroll-btn--parchment {
+    border-color: rgba(154, 27, 65, .42);
+    background: rgba(251, 238, 184, .18);
+    box-shadow: 0 0 0 5px rgba(201, 147, 47, .1), 0 4px 14px rgba(43, 22, 8, .08);
+    color: var(--km-maroon)
+}
+
+.km-scroll-btn--parchment .km-scroll-btn__arrow {
+    filter: none
+}
+
+.km-scroll-btn--parchment:hover {
+    border-color: rgba(154, 27, 65, .78);
+    background: rgba(201, 147, 47, .12);
+    box-shadow: 0 0 0 6px rgba(201, 147, 47, .16), 0 6px 18px rgba(43, 22, 8, .12)
+}
+
+.km-scroll-btn--parchment:focus-visible {
+    outline-color: var(--km-maroon)
+}
+
+@keyframes km-scroll-float {
+    0%,
+    100% {
+        transform: translate(-50%, 0)
+    }
+
+    50% {
+        transform: translate(-50%, -7px)
+    }
+}
+
+.km-scroll-btn--inline {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: translateY(0);
+    margin-top: 1.4rem;
+    animation-name: km-scroll-float-inline
+}
+
+@keyframes km-scroll-float-inline {
+    0%,
+    100% {
+        transform: translateY(0)
+    }
+
+    50% {
+        transform: translateY(-7px)
+    }
+}
+
+@media (min-width: 720px) {
+    .km-scroll-btn {
+        width: 48px;
+        height: 48px
+    }
+
+    .km-scroll-btn__arrow {
+        width: 20px;
+        height: 20px
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .km-scroll-btn {
+        animation: none
+    }
+}
+
 .km-couple {
     position: relative;
     background: #fbebb3;
     --km-frame-w: clamp(12px, 4vw, 28px);
-    padding: calc(var(--km-frame-w) + 2.5rem) 0 calc(var(--km-frame-w) + 3rem);
+    padding: calc(var(--km-frame-w) + 2.5rem) 0 calc(var(--km-frame-w) + 2.5rem);
     overflow: hidden
+}
+
+.km-events .km-scroll-btn {
+    bottom: calc(var(--km-frame-w) + 1rem)
 }
 
 .km-frame {
@@ -767,7 +885,7 @@
     position: relative;
     background: #fbebb3;
     --km-frame-w: clamp(12px, 4vw, 28px);
-    padding: calc(var(--km-frame-w) + 2.2rem) calc(var(--km-frame-w) + .4rem) calc(var(--km-frame-w) + 1.6rem);
+    padding: calc(var(--km-frame-w) + 2.2rem) calc(var(--km-frame-w) + .4rem) calc(var(--km-frame-w) + 4.5rem);
     overflow: hidden
 }
 
@@ -978,8 +1096,12 @@
 .km-gallery {
     position: relative;
     background: #fbebb3;
-    padding: clamp(3rem, 11vw, 5.5rem) clamp(1rem, 5vw, 2rem);
+    padding: clamp(3rem, 11vw, 5.5rem) clamp(1rem, 5vw, 2rem) clamp(5rem, 13vw, 6.75rem);
     overflow: hidden
+}
+
+.km-gallery .km-scroll-btn {
+    bottom: clamp(1.1rem, 3vw, 1.85rem)
 }
 
 .km-gallery__heading {
