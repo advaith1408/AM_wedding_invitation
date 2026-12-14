@@ -82,7 +82,7 @@ window.WEDDING_CONFIG = {
       name: "Wedding",
       type: "wedding",
       date: "Thursday, 31st December 2026",
-      time: "9:30 AM",
+      time: "8:51 AM",
       venue: "LN Convention, Sangareddy",
       dressCode: "Dress Code: Traditional",
       mapLink: "https://share.google/2IQJ7A6iaRJTNFpbs"
