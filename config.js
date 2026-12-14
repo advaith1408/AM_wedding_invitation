@@ -52,24 +52,6 @@ window.WEDDING_CONFIG = {
   eventsSubtitle: "Walk with us, function to function, to the sacred hour.",
   events: [
     {
-      name: "Haldi",
-      type: "haldi",
-      date: "Saturday, 5th December 2026",
-      time: "Morning",
-      venue: "",
-      dressCode: "Dress Code: Yellow",
-      mapLink: "https://share.google/fSIGIFUPHCLO2qpIC"
-    },
-    {
-      name: "Sangeeth",
-      type: "sangeet",
-      date: "Saturday, 5th December 2026",
-      time: "Evening",
-      venue: "",
-      dressCode: null,
-      mapLink: "https://share.google/fSIGIFUPHCLO2qpIC"
-    },
-    {
       name: "Pasupu Kotnam",
       type: "pasupu-kotnam",
       date: "Sunday, 27th December 2026",
@@ -81,7 +63,7 @@ window.WEDDING_CONFIG = {
     {
       name: "Mehndi",
       type: "mehendi",
-      date: "Sunday, 27th December 2026",
+      date: "Sunday, 28th December 2026",
       time: "",
       venue: "",
       dressCode: null,
@@ -103,13 +85,13 @@ window.WEDDING_CONFIG = {
       time: "9:30 AM",
       venue: "LN Convention, Sangareddy",
       dressCode: "Dress Code: Traditional",
-      mapLink: "https://maps.app.goo.gl/x7Qq7A9UpTSiBMts5"
+      mapLink: "https://share.google/2IQJ7A6iaRJTNFpbs"
     }
   ],
 
   // Photo Gallery ("Before the Vows")
   galleryHeading: "Before the Vows",
-  gallerySubtitle: "Little moments from the years that brought us here.",
+  gallerySubtitle: "Little moments from the day our forever began",
   galleryPhotos: [
     "assets/gallery/photo-1.jpg",
     "assets/gallery/photo-2.jpg",
