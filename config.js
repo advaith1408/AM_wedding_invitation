@@ -12,7 +12,7 @@ window.WEDDING_CONFIG = {
 
   // Page & SEO Metadata
   pageTitle: "Manoj Kumar & Arpitha Wedding Invitation",
-  invocationText: "|| Shree Ganeshay Namah ||",
+  invocationText: "|| Shree Ganeshaya Namaha ||",
 
   // Background Music (Vybhogam - Srinivasa Kalyanam downloaded locally)
   musicUrl: "assets/audio/song.mp3",
@@ -63,7 +63,7 @@ window.WEDDING_CONFIG = {
     {
       name: "Mehndi",
       type: "mehendi",
-      date: "Sunday, 28th December 2026",
+      date: "Monday, 28th December 2026",
       time: "",
       venue: "",
       dressCode: null,
@@ -84,7 +84,7 @@ window.WEDDING_CONFIG = {
       date: "Thursday, 31st December 2026",
       time: "8:51 AM",
       venue: "LN Convention, Sangareddy",
-      dressCode: "Dress Code: Traditional",
+      dressCode: "",
       mapLink: "https://share.google/2IQJ7A6iaRJTNFpbs"
     }
   ],
